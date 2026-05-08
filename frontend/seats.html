@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Select Seats</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body class="page-bg">
+
+    <div class="seat-header">
+
+        <h1>Select Seats</h1>
+
+    </div>
+
+    <div class="seat-container">
+
+        <!-- LEFT -->
+
+        <div class="seat-layout">
+
+            <h2>Lower Berth</h2>
+
+            <div class="seat-grid">
+
+                <div class="seat"
+                     onclick="selectSeat(this)">L1</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">L2</div>
+
+                <div class="seat booked">L3</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">L4</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">L5</div>
+
+                <div class="seat booked">L6</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">L7</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">L8</div>
+
+            </div>
+
+            <h2>Upper Berth</h2>
+
+            <div class="seat-grid">
+
+                <div class="seat"
+                     onclick="selectSeat(this)">U1</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">U2</div>
+
+                <div class="seat booked">U3</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">U4</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">U5</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">U6</div>
+
+                <div class="seat booked">U7</div>
+
+                <div class="seat"
+                     onclick="selectSeat(this)">U8</div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="boarding-box">
+
+            <h2>Boarding Point</h2>
+
+            <select>
+
+                <option>Salem New Bus Stand</option>
+
+                <option>Central Bus Stand</option>
+
+                <option>Airport</option>
+
+            </select>
+
+            <h2>Dropping Point</h2>
+
+            <select>
+
+                <option>Chennai Koyambedu</option>
+
+                <option>T Nagar</option>
+
+                <option>Tambaram</option>
+
+            </select>
+
+            <button class="continue-btn"
+                    onclick="continueBooking()">
+
+                CONTINUE
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

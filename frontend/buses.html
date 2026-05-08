@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Available Buses</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body class="page-bg">
+
+    <!-- TOP ROUTE -->
+
+    <div class="top-route"
+         id="routeText">
+
+    </div>
+
+    <div class="main-container">
+
+        <!-- FILTER -->
+
+        <div class="filters">
+
+            <h2>Filters</h2>
+
+            <h3>AC Type</h3>
+
+            <button class="filter-btn"
+                    onclick="loadBuses(buses)">
+
+                All
+
+            </button>
+
+            <button class="filter-btn"
+                    onclick="filterBus('AC')">
+
+                AC
+
+            </button>
+            <button class="filter-btn"
+                    onclick="filterBus('Non-AC')">
+
+                Non-AC
+
+            </button>
+
+            <h3>Seat Type</h3>
+
+            <button class="filter-btn"
+                    onclick="filterBus('Seater')">
+
+                Seater
+
+            </button>
+
+            <button class="filter-btn"
+                    onclick="filterBus('Sleeper')">
+
+                Sleeper
+
+            </button>
+
+        </div>
+
+        <!-- BUS LIST -->
+
+        <div class="bus-list"
+             id="busList">
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
