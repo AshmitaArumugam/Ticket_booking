@@ -1,50 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Booking</title>
-
-    <link rel="stylesheet"
-          href="style.css">
-
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Passenger Details — BusGo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
 </head>
+<body class="inner-page">
 
-<body class="page-bg">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <a href="seats.html" class="back-btn">&#8592;</a>
+    <div class="topbar-info">
+      <span class="topbar-route">Passenger Details</span>
+      <span class="topbar-sub" id="routeSub">Salem → Chennai</span>
+    </div>
+  </div>
 
-    <div class="booking-container">
+  <!-- PROGRESS STEPS -->
+  <div class="progress-steps">
+    <div class="step done">
+      <div class="step-circle">✓</div>
+      <span>Select Bus</span>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step done">
+      <div class="step-circle">✓</div>
+      <span>Choose Seats</span>
+    </div>
+    <div class="step-line active"></div>
+    <div class="step active">
+      <div class="step-circle">3</div>
+      <span>Passenger Info</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <span>Payment</span>
+    </div>
+  </div>
 
-        <h1>Traveller Details</h1>
+  <!-- BOOKING CONTENT -->
+  <div class="booking-wrap">
 
-        <input type="text"
-               placeholder="Enter Name">
+    <!-- LEFT: FORM -->
+    <div class="booking-form-panel">
 
-        <input type="email"
-               placeholder="Enter Email">
+      <div class="bform-card">
+        <h2 class="bform-title">Contact Information</h2>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="pName" placeholder="Enter your name"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Age</label>
+            <input type="number" class="form-input" id="pAge" placeholder="Age" min="1" max="120"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Gender</label>
+            <select class="form-input" id="pGender">
+              <option disabled selected>Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" id="pPhone" placeholder="10-digit mobile"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="pEmail" placeholder="ticket will be sent here"/>
+          </div>
+        </div>
+      </div>
 
-        <input type="text"
-               placeholder="Enter Phone Number">
-
-        <select>
-
-            <option>Male</option>
-
-            <option>Female</option>
-
-        </select>
-
-        <button>
-
-            CONFIRM BOOKING
-
-        </button>
+      <div class="bform-card">
+        <h2 class="bform-title">GST Details <span class="optional-tag">Optional</span></h2>
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="form-label">Company Name</label>
+            <input type="text" class="form-input" placeholder="Enter company name"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="form-label">GSTIN</label>
+            <input type="text" class="form-input" placeholder="Enter GSTIN number"/>
+          </div>
+        </div>
+      </div>
 
     </div>
 
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div class="order-summary-panel">
+      <div class="panel-card">
+        <p class="panel-section-label" style="margin-bottom:12px">Order Summary</p>
+
+        <div class="os-bus-row">
+          <div class="os-bus-icon">🚌</div>
+          <div>
+            <div class="os-bus-name" id="os-busname">KPN Travels</div>
+            <div class="os-bus-type" id="os-bustype">AC Sleeper · 10:30 PM – 05:30 AM</div>
+          </div>
+        </div>
+
+        <div class="os-detail-row">
+          <span>Route</span>
+          <span id="os-route">Salem → Chennai</span>
+        </div>
+        <div class="os-detail-row">
+          <span>Date</span>
+          <span id="os-date">—</span>
+        </div>
+        <div class="os-detail-row">
+          <span>Seats</span>
+          <span id="os-seats">—</span>
+        </div>
+        <div class="os-detail-row">
+          <span>Boarding</span>
+          <span id="os-boarding">—</span>
+        </div>
+
+        <div class="fare-divider"></div>
+
+        <div class="fare-row"><span>Seat fare</span><span id="os-fare-base">₹0</span></div>
+        <div class="fare-row"><span>Service charge</span><span id="os-fare-svc">₹0</span></div>
+        <div class="fare-row"><span>GST (5%)</span><span id="os-fare-gst">₹0</span></div>
+
+        <div class="fare-divider"></div>
+
+        <div class="fare-total-row">
+          <span>Total</span>
+          <span class="fare-total-amt" id="os-total">₹0</span>
+        </div>
+
+        <button class="continue-btn" style="margin-top:16px" onclick="proceedPayment()">
+          Proceed to Payment →
+        </button>
+
+        <p class="secure-note">🔒 100% secure payments via Razorpay</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Fill order summary from localStorage
+      const from = localStorage.getItem('from') || 'Salem';
+      const to   = localStorage.getItem('to')   || 'Chennai';
+      const date = localStorage.getItem('date') || '';
+      const bus  = localStorage.getItem('selectedBus') || 'KPN Travels';
+      const seats= localStorage.getItem('selectedSeats') || '—';
+      const total= localStorage.getItem('totalFare') || '0';
+      const board= localStorage.getItem('boardingPoint') || '—';
+
+      setText('routeSub', from + ' → ' + to);
+      setText('os-route', from + ' → ' + to);
+      setText('os-busname', bus);
+      setText('os-date', date || '—');
+      setText('os-seats', seats);
+      setText('os-boarding', board);
+      setText('os-total', '₹' + fmt(parseInt(total)||0));
+
+      const base = parseInt(total) || 0;
+      const svc  = Math.round(base * 0.02);
+      const gst  = Math.round((base + svc) * 0.05);
+      const grand = base + svc + gst;
+      setText('os-fare-base', '₹' + fmt(base));
+      setText('os-fare-svc',  '₹' + fmt(svc));
+      setText('os-fare-gst',  '₹' + fmt(gst));
+      setText('os-total',     '₹' + fmt(grand));
+    });
+
+    function proceedPayment() {
+      const name  = document.getElementById('pName').value.trim();
+      const phone = document.getElementById('pPhone').value.trim();
+      const email = document.getElementById('pEmail').value.trim();
+      if (!name)  { showToast('Please enter your name.'); return; }
+      if (!phone || phone.length < 10) { showToast('Enter a valid 10-digit phone number.'); return; }
+      if (!email) { showToast('Please enter your email.'); return; }
+      showToast('Booking confirmed! Ticket sent to ' + email + ' 🎉');
+    }
+  </script>
 </body>
 </html>

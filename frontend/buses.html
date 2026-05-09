@@ -1,87 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Available Buses</title>
-
-    <link rel="stylesheet"
-          href="style.css">
-
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Available Buses — BusGo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
 </head>
+<body class="inner-page">
 
-<body class="page-bg">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <a href="index.html" class="back-btn">&#8592;</a>
+    <div class="topbar-info">
+      <span class="topbar-route" id="routeText">Salem → Chennai</span>
+      <span class="topbar-date" id="dateText"></span>
+    </div>
+    <a href="index.html" class="change-link">Change</a>
+  </div>
 
-    <!-- TOP ROUTE -->
+  <!-- MAIN -->
+  <div class="buses-wrap">
 
-    <div class="top-route"
-         id="routeText">
+    <!-- FILTERS SIDEBAR -->
+    <aside class="filters-panel">
+      <h3 class="filter-heading">Filters</h3>
 
+      <div class="filter-group">
+        <p class="filter-group-label">Bus Type</p>
+        <button class="filter-btn active" onclick="filterBus('All', this)">All Buses</button>
+        <button class="filter-btn" onclick="filterBus('AC', this)">AC</button>
+        <button class="filter-btn" onclick="filterBus('Non-AC', this)">Non-AC</button>
+        <button class="filter-btn" onclick="filterBus('Seater', this)">Seater</button>
+        <button class="filter-btn" onclick="filterBus('Sleeper', this)">Sleeper</button>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-group-label">Sort By</p>
+        <button class="filter-btn" onclick="sortBuses('price-low', this)">Price: Low to High</button>
+        <button class="filter-btn" onclick="sortBuses('price-high', this)">Price: High to Low</button>
+        <button class="filter-btn" onclick="sortBuses('departure', this)">Departure Time</button>
+      </div>
+    </aside>
+
+    <!-- BUS LIST -->
+    <div class="bus-list-wrap">
+      <div class="bus-list-header">
+        <span id="bus-count" class="bus-count-text">10 buses found</span>
+      </div>
+      <div id="busList"></div>
     </div>
 
-    <div class="main-container">
+  </div>
 
-        <!-- FILTER -->
-
-        <div class="filters">
-
-            <h2>Filters</h2>
-
-            <h3>AC Type</h3>
-
-            <button class="filter-btn"
-                    onclick="loadBuses(buses)">
-
-                All
-
-            </button>
-
-            <button class="filter-btn"
-                    onclick="filterBus('AC')">
-
-                AC
-
-            </button>
-            <button class="filter-btn"
-                    onclick="filterBus('Non-AC')">
-
-                Non-AC
-
-            </button>
-
-            <h3>Seat Type</h3>
-
-            <button class="filter-btn"
-                    onclick="filterBus('Seater')">
-
-                Seater
-
-            </button>
-
-            <button class="filter-btn"
-                    onclick="filterBus('Sleeper')">
-
-                Sleeper
-
-            </button>
-
-        </div>
-
-        <!-- BUS LIST -->
-
-        <div class="bus-list"
-             id="busList">
-
-        </div>
-
-    </div>
-
-    <script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>

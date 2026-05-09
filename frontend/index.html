@@ -1,58 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Bus Reservation System</title>
-
-    <link rel="stylesheet"
-          href="style.css">
-
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BusGo — Book Bus Tickets</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
 </head>
+<body class="home-page">
 
-<body>
-
-    <div class="hero">
-
-        <div class="overlay">
-
-            <h1>Bus Reservation System</h1>
-
-            <p>
-                Fast • Safe • Comfortable Travel
-            </p>
-
-            <div class="search-box">
-
-                <input type="text"
-                       id="fromCity"
-                       placeholder="From">
-
-                <input type="text"
-                       id="toCity"
-                       placeholder="To">
-
-                <input type="date"
-                       id="travelDate">
-
-                <button onclick="searchBuses()">
-
-                    SEARCH
-
-                </button>
-
-            </div>
-
-        </div>
-
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">🚌 BusGo</div>
+    <div class="nav-links">
+      <a href="#">My Trips</a>
+      <a href="#">Help</a>
+      <button class="nav-login-btn">Sign In</button>
     </div>
+  </nav>
 
-    <script src="script.js"></script>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">Comfortable journeys, guaranteed.</p>
+      <h1 class="hero-title">Where are you<br/><span>headed today?</span></h1>
 
+      <!-- SEARCH BOX -->
+      <div class="search-box">
+        <div class="search-field">
+          <label class="sf-label">From</label>
+          <input type="text" id="fromCity" class="sf-input" placeholder="e.g. Salem" autocomplete="off"/>
+        </div>
+        <button class="swap-btn" onclick="swapCities()" title="Swap cities">⇄</button>
+        <div class="search-field">
+          <label class="sf-label">To</label>
+          <input type="text" id="toCity" class="sf-input" placeholder="e.g. Chennai" autocomplete="off"/>
+        </div>
+        <div class="search-field sf-date">
+          <label class="sf-label">Date</label>
+          <input type="date" id="travelDate" class="sf-input"/>
+        </div>
+        <button class="search-btn" onclick="searchBuses()">
+          <span>Search Buses</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+      </div>
+
+      <!-- QUICK ROUTES -->
+      <div class="quick-routes">
+        <span class="qr-label">Popular routes:</span>
+        <button class="qr-chip" onclick="fillRoute('Salem','Chennai')">Salem → Chennai</button>
+        <button class="qr-chip" onclick="fillRoute('Coimbatore','Bangalore')">Coimbatore → Bangalore</button>
+        <button class="qr-chip" onclick="fillRoute('Chennai','Madurai')">Chennai → Madurai</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="feature-card">
+      <div class="fc-icon">🛡️</div>
+      <h3>Safe & Tracked</h3>
+      <p>Live GPS tracking on all buses. Know exactly where your bus is.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">💺</div>
+      <h3>Choose Your Seat</h3>
+      <p>Pick your preferred seat — window, aisle, upper or lower berth.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">⚡</div>
+      <h3>Instant Confirmation</h3>
+      <p>Tickets confirmed in seconds. No waiting, no hassle.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🔄</div>
+      <h3>Easy Cancellation</h3>
+      <p>Flexible cancellation up to 2 hours before departure.</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    // Set today's date as default
+    document.getElementById('travelDate').valueAsDate = new Date();
+  </script>
 </body>
 </html>
